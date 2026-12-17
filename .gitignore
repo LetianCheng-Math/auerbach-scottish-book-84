@@ -1,4 +1,6 @@
 /tmp/
+/.lake/
+*.olean
 __pycache__/
 *.aux
 *.log
