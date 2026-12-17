@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[top=26mm,bottom=25mm,left=28mm,right=28mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Projectively equivalent plane sections and Auerbach's Scottish Book problem}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\bd}{\partial}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\PGL}{\operatorname{PGL}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.3pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE Projectively equivalent plane sections and\\[4pt]
+Auerbach's Scottish Book problem}\\[11pt]
+{\small Research note \quad $\cdot$ \quad 17 December 2026}
+\end{center}
+\begin{abstract}
+We give an affirmative answer to Problem 84 of the Scottish Book.
+A continuous family of pairwise projectively equivalent convex discs
+in the tangent planes of the two-sphere consists of ellipses.
+The key step is to choose projective identifications locally by
+normalizing finitely many integrals. The obstruction to a tangent
+field then produces a projective automorphism with irrational rotation
+number on the boundary. No smoothness or symmetry is required.
+\end{abstract}
+
+\section*{1. The question}
+A convex body is a compact convex set with nonempty interior. We call a
+planar convex body a disc and use the word ellipse also for the filled
+ellipse. Projective equivalence means equivalence by a projective
+isomorphism of the two projective planes. No marked point has to be preserved.
+
+\begin{theorem}\label{main}
+Let $K\subset\R^n$, $n\ge3$, be a convex body and $o\in\intr K$.
+If the sections of $\bd K$ by all two-dimensional planes through $o$
+are pairwise projectively equivalent, then $K$ is an ellipsoid.
+The same conclusion holds if all orthogonal projections of $K$ onto
+two-dimensional linear subspaces are pairwise projectively equivalent.
+\end{theorem}
+
+The first assertion for $n=3$ is H.~Auerbach's question
+\cite[Problem 84, p.~24]{SB}. The entry is undated and belongs to
+the first 110 problems, assigned to 1935 by Duda \cite[p.~57]{D}.
+Auerbach, Mazur and Ulam \cite{AMU} treated affine equivalence.
+Auerbach's later paper \cite{A} assumes transitivity of the projective
+automorphism group on a single surface. Our proof derives a transitive
+action on a section boundary and treats it directly. For the related
+question of S\"uss about centered bodies see
+\cite[K16 and commentary]{K}. Zawalski \cite[\S2.3]{Z} points out
+the connection with supporting cones.
+
+Translate $o$ to zero. A projectivity taking one section boundary
+onto another takes the whole disc onto the other disc. Indeed its
+pole line misses the boundary, hence the disc, so it maps segments
+in the disc onto segments. We can thus work with the filled sections.
+In continuous local orthonormal frames these vary continuously in the
+Hausdorff metric, by restriction of the continuous radial function
+of $K$. Orthogonal projections are continuous as well.
+
+\begin{theorem}\label{family}
+For each $u\in S^2$ let $D_u\subset u^\perp$ be a convex disc containing
+zero in its relative interior. Suppose this family varies continuously
+in the Hausdorff metric and its members are pairwise projectively
+equivalent. Then every $D_u$ is an ellipse.
+\end{theorem}
+
+Even a triangle has a noncompact group of projective automorphisms.
+In particular we cannot assume that arbitrary identifications of
+nearby discs stay bounded. We give the local selection argument
+explicitly.
+
+\newpage
+\section*{2. Continuous local identifications}
+\begin{lemma}\label{lift}
+Let $x\mapsto E_x$ be a Hausdorff-continuous family of convex discs in
+a fixed affine plane, parametrized by a locally connected space $X$.
+Suppose that the discs are projectively equivalent. Near every $x_0$
+there are continuous projectivities $T_x$ with $T_x E_{x_0}=E_x$
+and $T_{x_0}=\Id$.
+\end{lemma}
+
+\begin{proof}
+Work on $M=\RP^2$ with a smooth positive density $\mu$. Put
+$G=\PGL(3,\R)$ and $D=E_{x_0}$. For a smooth real test function $\phi$ set
+\[
+ I_\phi(E)=\int_E\phi\,d\mu,\qquad
+ F_\phi(g)=I_\phi(gD)=\int_D(\phi\circ g)J_g\,d\mu ,
+\]
+where $J_g$ is the Jacobian with respect to $\mu$.
+The last formula is smooth in $g$ even when the boundary is rough.
+Let $d$ be the dimension of the span of $\dif F_\phi$ at the identity
+as $\phi$ ranges over all tests. The dimension is the same at every
+$g\in G$. Indeed $F_\phi(gh)=F_{(\phi\circ g)J_g}(h)$ and the change of
+test functions is invertible.
+
+Choose $\phi_1,\ldots,\phi_d$ giving independent differentials at the
+identity, write $I=(I_{\phi_i})_{i=1}^d$, and set $F(g)=I(gD)$.
+Choose a smooth map $a$ from a neighborhood of $0$ in $\R^d$ to $G$
+such that $a(0)=\Id$ and the derivative of $F(a(t))$ at $0$ is invertible.
+For $x$ close to $x_0$ solve
+\[
+                    I(a(t(x))E_x)=I(D),\qquad t(x_0)=0 .
+\]
+The left side and its $t$-derivative are jointly continuous in $(x,t)$.
+Indeed the indicators of $E_x$ vary continuously in $L^1(\mu)$.
+To see this, center coordinates at an interior point of a given disc $E$
+and let it contain the ball of radius $\rho$ about zero. A disc $E'$
+at Hausdorff distance $\delta<\rho$ satisfies
+\[
+        (1-\delta/\rho)E\subset E'\subset(1+\delta/\rho)E
+\]
+by comparison of support functions. The resulting annulus has
+$\mu$-measure tending to zero. The integrands after change of
+variables and their derivatives vary uniformly on $M$.
+The implicit function theorem with
+continuous parameters therefore gives a continuous $t(x)$. Explicitly,
+subtract the residual multiplied by the inverse initial derivative
+from $t$. On a sufficiently small closed ball this gives a uniform
+contraction into the ball for all nearby $x$.
+
+Here is why matching these few integrals suffices. Consider
+\[
+             Y=\{g\in G:F(g)=I(D),\ \operatorname{rank}(\dif F)_g=d\}.
+\]
+This regular part of the level set is a second countable manifold,
+so has at most countably many connected components. On $Y$ every
+$\dif F_\phi$ is a linear combination of the $\dif F_{\phi_i}$ at each point,
+by the dimension calculation. It therefore vanishes on the tangent
+space of $Y$. Hence every $F_\phi$ is constant on
+each component. These integrals distinguish the sets $gD$, since
+each is the closure of its interior and a smooth bump detects any
+open difference. Thus $\{gD:g\in Y\}$ is countable.
+
+Write $E_x=hD$ with any $h\in G$. The derivative in $t$ of $F(a(t)h)$
+at $t(x)$ remains invertible after shrinking the neighborhood. Hence
+$a(t(x))h\in Y$. The continuous map $x\mapsto a(t(x))E_x$ on a
+connected neighborhood takes values in a countable metric space.
+Its distance to $D$ takes values in a countable connected subset of
+$\R$ containing $0$, hence vanishes. Take $T_x=a(t(x))^{-1}$.
+\end{proof}
+
+\newpage
+\section*{3. A loop of symmetries}
+\begin{lemma}\label{loop}
+Suppose a convex disc $D$ has a loop $(h_t)_{0\le t\le1}$ of projective
+automorphisms based at the identity such that $h_t(p)$ winds nontrivially
+around $\bd D$ for some $p\in\bd D$. Then $D$ is an ellipse.
+\end{lemma}
+
+\begin{proof}
+Identify $\bd D$ with $\R/\mathbb Z$. Lift the boundary maps to a
+continuous family of increasing homeomorphisms $H_t$ of $\R$ with
+$H_0(x)=x$ and $H_t(x+1)=H_t(x)+1$. Then $H_1(x)=x+k$ for a nonzero
+integer $k$, the given winding number.
+
+For clarity we recall the rotation argument. For such a lift $H$ set
+\[
+ m_j=\min_x(H^j(x)-x),\qquad M_j=\max_x(H^j(x)-x).
+\]
+For $x\le y\le x+1$ both $H^j(y)-H^j(x)$ and $y-x$ lie in $[0,1]$,
+so $M_j-m_j\le1$. By splitting an iterate into two parts,
+$m_{i+j}\ge m_i+m_j$ and $M_{i+j}\le M_i+M_j$.
+In particular for any $i,j\ge1$,
+\[
+ \frac{m_i}{i}\le\frac{m_{ij}}{ij}\le
+ \frac{M_{ij}}{ij}\le\frac{M_j}{j}.
+\]
+Thus $\sup_i m_i/i=\inf_j M_j/j$, since the gap is at most $1/j$
+for every $j$. Write $\tau(H)$ for this value. Applied to $H_t$
+this is a uniform limit of continuous functions of $t$. Its endpoint
+values are $0$ and $k$, so some $H_t$ has irrational $\tau$. The
+corresponding $h=h_t$ has no periodic boundary point, since
+$H_t^j(x)=x+l$ for an integer $l$ would give $\tau=l/j$ by iteration.
+
+By Brouwer's theorem $h$ fixes a point, necessarily interior. With this
+point as origin, write
+\[
+ h(x)=\frac{Ax}{1+\ell(x)} \quad (x\in D)
+\]
+for $A\in\mathrm{GL}(2,\R)$ and a linear functional $\ell$. The denominator
+is positive on $D$. Let $p_D$ be the gauge of $D$, given by
+$p_D(x)=\inf\{s>0:x\in sD\}$. Mapping boundary to boundary and using
+positive homogeneity gives
+\[
+                    p_D(Ax)=p_D(x)+\ell(x)\qquad (x\in\R^2).
+\]
+The norm $s(x)=(p_D(x)+p_D(-x))/2$ therefore satisfies $s(Ax)=s(x)$.
+All positive and negative powers of $A$ are uniformly bounded by
+equivalence of norms. Each ray from the origin meets $\bd D$ once.
+Since $h$ acts
+on rays by $A$, a real eigenline would give a boundary orbit of size
+at most two. Thus $A$ has nonreal eigenvalues, necessarily of modulus
+one, and in suitable real linear coordinates it is a rotation.
+Its angle is an irrational multiple of $2\pi$, again by the absence
+of periodic boundary points. In particular every ray orbit is dense
+in the circle of rays.
+
+Choose a linear functional $L$ with $L\circ(A-I)=\ell$, possible since
+$1$ is not an eigenvalue. Then $p_D-L$ is $A$-invariant. Density of the
+rotations and continuity show that $p_D(x)=c|x|+L(x)$ in these coordinates,
+where $c>\|L\|$ by positivity of $p_D$ off zero. Hence $\bd D$ is the ellipse
+\[
+                  c^2|x|^2-L(x)^2+2L(x)=1 .
+\]
+Indeed $1-L(x)=-c|x|$ is impossible, so squaring introduces no points.
+\end{proof}
+
+\newpage
+\section*{4. From the sphere to the body}
+\begin{proof}[Proof of Theorem~\ref{family}]
+Fix a model disc $D$ equal to one member of the family in orthonormal
+coordinates. By Lemma~\ref{lift} in local frames, there are locally
+continuous projective identifications $D\to D_u$. We can choose them
+continuously on each closed hemisphere.
+
+To see this directly, parametrize the hemisphere by a square. Subdivide
+into a fine grid so that each small closed square admits a choice, and
+process rows from bottom to top, each from left to right. After the first
+square, the intersection with the part already covered is the left edge,
+the bottom edge, or both. On it the existing choice equals the new one
+composed on the right with a continuous family of projective automorphisms
+of $D$. Extend that family over the square by a retraction onto the
+intersection. For both edges in unit coordinates the retraction is
+$(x,y)\mapsto(x-m,y-m)$ with $m=\min(x,y)$. Adjusting the new choice
+by this extension gives the required gluing.
+
+Let $T_+$ and $T_-$ be the resulting identifications on the two hemispheres.
+Along the equator $h=T_-^{-1}T_+$ is a loop of automorphisms of $D$.
+Change $T_+$ by a constant automorphism on the right so that $h$ starts at
+the identity. Fix $p\in\bd D$. If $h(p)$ had winding zero, it would
+extend to a map of the southern hemisphere into $\bd D$. Applying $T_-$
+to this extension and using $T_+(p)$ in the north gives a continuous
+nonzero tangent vector field on $S^2$, since $0\notin\bd D_u$. This
+contradicts the hairy ball theorem. Lemma~\ref{loop} now applies.
+Every bounded projective image of an ellipse is an ellipse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any three-dimensional linear subspace $V$, apply Theorem~\ref{family}
+on its unit sphere to the sections or projections in the planes
+$V\cap u^\perp$. Every two-plane is obtained in this way.
+
+For sections, put $f=p_K$, the gauge at zero. For projections put
+$f(x)=\max_{y\in K}\langle x,y\rangle$, whose restriction to each plane
+is the support function of the projection. On every two-plane,
+$f=\sqrt{Q}+L$ for a positive definite quadratic form $Q$ and a linear
+form $L$. For support functions this follows by translating a centered
+ellipse. For a section written $B(x,x)+2b(x)\le1$ with $B$ positive
+definite its gauge is $\sqrt{B(x,x)+b(x)^2}+b(x)$.
+
+Globally the odd part of $f$ is linear by additivity on each span of two
+vectors. The even part is a norm satisfying the parallelogram law on
+each such span, so its square is a quadratic form by polarization.
+Thus $f=\sqrt{Q}+L$ globally. In the gauge case $Q-L^2$ is positive
+definite by positivity of $f(\pm x)$ for $x\ne0$, so the unit sublevel
+set is an ellipsoid as in Lemma~\ref{loop}. In the other case $f$ is the
+support function of a translated ellipsoid, which determines $K$.
+\end{proof}
+
+{\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{A} H.~Auerbach, \href{https://doi.org/10.4064/sm-9-1-17-22}{Sur une propri\'et\'e caract\'eristique de l'ellipso\"ide}, Studia Math. \textbf{9} (1940), 17--22.
+\bibitem{AMU} H.~Auerbach, S.~Mazur and S.~Ulam, \href{https://doi.org/10.1007/BF01733278}{Sur une propri\'et\'e caract\'eristique de l'ellipso\"ide}, Monatsh. Math. Phys. \textbf{42} (1935), 45--48.
+\bibitem{D} R.~Duda, \href{https://doi.org/10.1090/hmath/040}{Pearls from a Lost City}, History of Mathematics \textbf{40}, AMS, 2014.
+\bibitem{K} V.~Klee, \href{https://sites.math.washington.edu/~reu/papers/2010/mark/Unsolved_Problems_In_Intuitive_Geometry.pdf\#page=50}{Unsolved Problems in Intuitive Geometry}, 1960, with comments by B.~Gr\"unbaum.
+\bibitem{SB} S.~M.~Ulam, \href{https://www.osti.gov/servlets/purl/7218289\#page=30}{The Scottish Book}, Los Alamos report LA-6832, 1977.
+\bibitem{Z} B.~Zawalski, \href{https://arxiv.org/abs/2603.29130}{On flat shadow boundaries from point light sources and the characterization of ellipsoids}, arXiv:2603.29130 (2026).
+\end{thebibliography}}
+\end{document}

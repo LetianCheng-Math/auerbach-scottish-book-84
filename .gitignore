@@ -1,0 +1,6 @@
+/tmp/
+__pycache__/
+*.aux
+*.log
+*.out
+/paper.pdf
