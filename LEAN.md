@@ -1,46 +1,34 @@
-# Lean verification
+# Lean proof of Scottish Book Problem 84
 
-The paper proposes a proof of Scottish Book Problem 84. The Lean development proves the reduction to local charts, along with several independent lemmas. **The original problem is only partially formalized.**
+[`Auerbach.scottish_book_84_ambient`](Auerbach/Ambient.lean) proves that the boundary of a compact convex set in Euclidean three-space is an affine image of the unit sphere when the sections of the boundary through one interior point are pairwise projectively equivalent.
 
-## What the main theorems say
+For each pair of two-dimensional subspaces `P` and `Q`, intersect the boundary with the affine planes `o + P` and `o + Q`. The hypothesis asks for an invertible real 4 × 4 matrix carrying the projective points of the first intersection onto those of the second, with `x` represented by `[x : 1]`. The matrix can depend on the pair. There is no hypothesis that it fixes `o` or varies continuously.
 
-Both results use a finite-dimensional real inner product space. The conclusion [`Ellipsoid K`](Auerbach/Ellipsoid.lean) gives a single affine equivalence carrying the closed unit ball onto `K` and the unit sphere onto its frontier.
+## Main declarations
 
-- [`ellipsoidOfLocalCharts`](Auerbach/Atlas.lean) takes a compact convex body, an interior point, a model disc with an atlas, and projective maps from each section boundary to the model boundary. It allows the marked point to move.
-- [`projectionsOfLocalCharts`](Auerbach/Projections.lean) uses the same model data for the two-dimensional orthogonal projections. Each projection can have its own marked interior point.
+All names below are in the `Auerbach` namespace.
 
-The dimension bound in both statements is two. In the paper, dimension at least three is used to produce the atlas. The Lean statements take that atlas as an input.
+- [`sectionsOfAmbient`](Auerbach/Ambient.lean) restricts the ambient projectivity to an invertible projectivity between the planes. The homogeneous boundary rays span the homogeneous plane.
+- [`scottish_book_84` and `ellipsoidOfProjectiveSections`](Auerbach/ScottishBook.lean) use real-linear plane coordinates on ℂ and real 3 × 3 homogeneous matrices. Only the section boundaries occur in the equivalence hypothesis. [`equivalentSectionsOfPlanes` and `ballSections`](Auerbach/Coordinates.lean) prove that one choice of coordinates per pair suffices and that the unit ball satisfies the hypothesis.
+- [`ellipsoidOfProjectiveProjections`](Auerbach/Orthogonal.lean) assumes pairwise projective equivalence of the **filled orthogonal projections** onto two-planes. Both general theorems apply in every finite dimension at least three. Their conclusion [`Ellipsoid`](Auerbach/Ellipsoid.lean) gives one affine equivalence taking the closed unit ball to the body and its sphere to the boundary.
 
-## Remaining geometric input
+## How the proof works
 
-[`SectionToModel`](Auerbach/Main.lean) records the affine-chart formula for a projectivity. After translating the marked point to zero, the map has the form
+The formalization uses homogeneous cones for the local choice of projectivities. This lets the moment argument work with a linear group. The explicit frame change at the equator supplies the winding obstruction used in the paper.
 
-```text
-x ↦ (M x + b) / (1 + l x).
-```
-
-It sends zero into the interior of the model disc and sends the section boundary into its frontier, with nonzero denominator there.
-
-[`Atlas D`](Auerbach/Atlas.lean) specifies sets of allowable maps between boundary circles over the northern and southern hemispheres. They admit local continuous choices with continuous inverses. Changing a choice on the right by a model symmetry preserves admissibility. Along the equator the normalized comparison of any two choices, with the change of oriented tangent frame given by multiplication by the square of the equatorial coordinate, must act by a projective symmetry of the model disc.
-
-To derive the original conjecture in Lean, one still has to construct these inputs from the unmarked projective equivalences. This includes passing to filled discs and continuous families, verifying the smooth moment and rank arguments in Section 2 for the projective group, and realizing the tangent frames and their comparison in the actual family. The paper supplies those arguments in prose.
-
-## Checked results
-
-| Part of the argument | Lean sources |
+| Step | Files |
 | --- | --- |
-| A regular level has countably many orbit images under the stated path, differential and separation hypotheses. A uniform contraction and this countability criterion yield local charts on a connected neighborhood. These criteria are proved separately. | [Selection](Auerbach/Selection.lean) |
-| Glue local charts on a square, pass to a disc by retraction, then assemble a based transition loop. | [Patching](Auerbach/Patching.lean) · [Hemisphere](Auerbach/Hemisphere.lean) · [Atlas](Auerbach/Atlas.lean) |
-| A closed lift of the boundary orbit would contradict the two turns of the frame change. | [Equator](Auerbach/Equator.lean) |
-| Lift the family, prove continuity of translation number and obtain a symmetry without periodic boundary points. | [Lift](Auerbach/Lift.lean) · [Rotation](Auerbach/Rotation.lean) |
-| Prove the planar fixed point theorem by lifting the displacement angle, recenter a projectivity, and derive its gauge identity. | [Disc](Auerbach/Disc.lean) · [Projective](Auerbach/Projective.lean) · [Gauge](Auerbach/Gauge.lean) |
-| Prove the rotation normal form, density and gauge formula. Derive the conic equation and the ellipse conclusion of Lemma 4. | [Plane](Auerbach/Plane.lean) · [Rigidity](Auerbach/Rigidity.lean) · [Conic](Auerbach/Conic.lean) · [Loop](Auerbach/Loop.lean) |
-| Pull back conic equations, glue their quadratic and linear parts, and construct the affine equivalence. | [Main](Auerbach/Main.lean) · [Sections](Auerbach/Sections.lean) · [Ellipsoid](Auerbach/Ellipsoid.lean) |
-| Determine compact convex bodies by their support functions and deduce the projection theorem. | [Support](Auerbach/Support.lean) · [Projections](Auerbach/Projections.lean) |
+| Choose the sign of a homogeneous matrix and recover the positive cone from its boundary rays. | [Cone](Auerbach/Cone.lean) · [Homogeneous](Auerbach/Homogeneous.lean) · [Boundary](Auerbach/Boundary.lean) |
+| Differentiate compactly supported test integrals on moving sets, including unbounded cones. | [MovingIntegral](Auerbach/MovingIntegral.lean) · [Moments](Auerbach/Moments.lean) |
+| Select finitely many independent differentials. On their regular level each further observable takes at most countably many values. Continuous normalization makes the observables locally constant. Smooth tests separate the resulting convex sets. | [Regular](Auerbach/Regular.lean) · [Rank](Auerbach/Rank.lean) · [Parameters](Auerbach/Parameters.lean) · [Normalize](Auerbach/Normalize.lean) · [LocalLift](Auerbach/LocalLift.lean) |
+| Construct the local charts, prove compatibility and compute the frame change. For projections, prove continuity of the gauge under varying surjective linear maps. | [Actions](Auerbach/Actions.lean) · [Family](Auerbach/Family.lean) · [Planes](Auerbach/Planes.lean) · [ImageGauge](Auerbach/ImageGauge.lean) · [Shadows](Auerbach/Shadows.lean) |
+| Patch the charts on each hemisphere. The frame change winds twice, forcing a nonzero winding on the model boundary. | [Patching](Auerbach/Patching.lean) · [Hemisphere](Auerbach/Hemisphere.lean) · [Atlas](Auerbach/Atlas.lean) · [Equator](Auerbach/Equator.lean) |
+| Obtain a symmetry without periodic boundary points, find an interior fixed point and derive the conic equation. | [Lift](Auerbach/Lift.lean) · [Rotation](Auerbach/Rotation.lean) · [Disc](Auerbach/Disc.lean) · [Projective](Auerbach/Projective.lean) · [Gauge](Auerbach/Gauge.lean) · [Plane](Auerbach/Plane.lean) · [Rigidity](Auerbach/Rigidity.lean) · [Conic](Auerbach/Conic.lean) · [Loop](Auerbach/Loop.lean) |
+| Recover the body from elliptic sections using the gauge, or from elliptic projections using the support function. | [Sections](Auerbach/Sections.lean) · [Ellipsoid](Auerbach/Ellipsoid.lean) · [Support](Auerbach/Support.lean) · [Projections](Auerbach/Projections.lean) |
 
 ## Reproduce the checks
 
-With Elan installed, run the following from the repository root. The [toolchain](lean-toolchain) and [mathlib revision](lakefile.toml) are pinned.
+With Elan installed, run these commands from the repository root. The [toolchain](lean-toolchain) and [mathlib revision](lakefile.toml) are pinned.
 
 ```sh
 lake update
@@ -49,4 +37,20 @@ lake build
 lake env lean Audit.lean
 ```
 
-[Audit.lean](Audit.lean) prints the key definitions and theorem statements, then queries the axioms of 14 results. All 14 use only `propext`, `Classical.choice` and `Quot.sound`. The chart hypotheses are visible in the theorem statements and must be checked separately from the axiom lists.
+[Audit.lean](Audit.lean) prints the key definitions, the four principal statements and the axioms of 30 results. All 30 use only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Check the original statement
+
+After building, run the optional [statement check](check_statement.py) with Python 3.
+
+```sh
+python3 check_statement.py
+```
+
+The script retrieves the [original declaration](https://github.com/Functor-Foundation/scottish-book/blob/3b3f0b51282389a4199d029e2d7769605f7503fe/FormalConjectures/ScottishBook/84.lean) and the [affine chart and projective equivalence definitions](https://github.com/Functor-Foundation/scottish-book/blob/3b3f0b51282389a4199d029e2d7769605f7503fe/FormalConjecturesForMathlib/LinearAlgebra/Projectivization/AffineChart.lean) at a fixed revision of the Functor Foundation repository. It verifies both SHA-256 hashes. To use a local checkout of that revision, pass its root directory as the sole argument.
+
+The script imports `Auerbach.Ambient` in a temporary Lean file, retains the upstream definitions and theorem type, and supplies `Auerbach.scottish_book_84_ambient` directly as the proof term. It omits the upstream category annotations and unrelated declarations. This tests type compatibility in this project's toolchain. It does not build or modify the upstream repository.
+
+```text
+'ScottishBook84.scottish_book_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

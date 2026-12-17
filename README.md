@@ -4,7 +4,7 @@
 
 **Scottish Book, Problem 84.** Suppose a convex body in three-dimensional space is cut by every plane through one interior point. If any two resulting section boundaries can be mapped onto one another by a projective transformation, must the body be an ellipsoid?
 
-This research draft proposes an affirmative answer. The projectivities may move the distinguished point. The proof needs no central symmetry, strict convexity or boundary regularity. It also works for two-dimensional sections in all ambient dimensions at least three, and gives a separate theorem for planar orthogonal projections.
+**Yes.** The [Lean proof of Problem 84](Auerbach/Ambient.lean) shows that the boundary is an affine image of the unit sphere. The projectivities may move the distinguished point. The proof needs no central symmetry, strict convexity or boundary regularity. It also works for two-dimensional sections in all finite ambient dimensions at least three, and gives a separate theorem for planar orthogonal projections.
 
 ## Proof idea
 
@@ -14,7 +14,16 @@ The resulting nonzero winding yields an automorphism with irrational boundary ro
 
 ## Lean 4
 
-The [loop lemma](Auerbach/Loop.lean) and the deductions from [elliptic sections](Auerbach/Ellipsoid.lean) and [elliptic projections](Auerbach/Projections.lean) are formalized. The two main Lean results assume compatible local projective charts for a model disc. Constructing those charts from pairwise projective equivalence remains open in the formalization. The [Lean guide](LEAN.md) lists the exact inputs and build commands.
+The formalization proves both assertions of the main theorem. It [constructs local identifications](Auerbach/LocalLift.lean) from pairwise equivalence and proves their [compatibility](Auerbach/Family.lean).
+
+| Result | Lean declaration |
+| --- | --- |
+| Problem 84, ambient projective space | [`scottish_book_84_ambient`](Auerbach/Ambient.lean) |
+| Problem 84, planar coordinates | [`scottish_book_84`](Auerbach/ScottishBook.lean) |
+| Plane sections in dimension at least three | [`ellipsoidOfProjectiveSections`](Auerbach/ScottishBook.lean) |
+| Orthogonal projections in dimension at least three | [`ellipsoidOfProjectiveProjections`](Auerbach/Orthogonal.lean) |
+
+The [Lean guide](LEAN.md) explains the argument, the axiom audit and the [check against the Functor Foundation statement](check_statement.py).
 
 ## Historical sources and status
 

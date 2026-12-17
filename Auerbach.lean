@@ -1,7 +1,8 @@
-import Auerbach.Projections
-import Auerbach.Selection
+import Auerbach.Ambient
+import Auerbach.Orthogonal
 
-/-! The section and projection reductions are `Auerbach.ellipsoidOfLocalCharts`
-and `Auerbach.projectionsOfLocalCharts`.
-The analytic criteria in `Auerbach.Selection` are separate from the reduction.
-See README.md for the geometric hypotheses that remain to be constructed. -/
+/-! Auerbach's Scottish Book Problem 84.
+See `scottish_book_84` for planar coordinates and `scottish_book_84_ambient`
+for the action on projective three-space. The general finite-dimensional
+results are `ellipsoidOfProjectiveSections` and `ellipsoidOfProjectiveProjections`
+in the namespace `Auerbach`. -/
